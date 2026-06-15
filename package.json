@@ -1,0 +1,20 @@
+{
+  "name": "expressapp",
+  "version": "1.0.0",
+  "description": "into to backend",
+  "homepage": "https://github.com/Pasindu-Weerasinghe16/ExpressApp#readme",
+  "bugs": {
+    "url": "https://github.com/Pasindu-Weerasinghe16/ExpressApp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pasindu-Weerasinghe16/ExpressApp.git"
+  },
+  "license": "ISC",
+  "author": "Pasindu Weerasinghe",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
