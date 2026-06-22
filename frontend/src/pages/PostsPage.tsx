@@ -1,7 +1,8 @@
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect } from 'react';
 import { getPosts, createPost } from '../api/postApi';
 import type { Post } from '../api/postApi';
 import PostCard from '../components/PostCard';
+import { type FormEvent } from 'react';
 
 export default function PostsPage() {
   const [posts, setPosts] = useState<Post[]>([]);

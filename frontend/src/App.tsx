@@ -5,7 +5,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import PostsPage from './pages/PostsPage';
 import ProfilePage from './pages/ProfilePage';
-import { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { user } = useAuth();

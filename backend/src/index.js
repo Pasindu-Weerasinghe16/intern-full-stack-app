@@ -1,4 +1,9 @@
-import  dotenv  from 'dotenv';
+import crypto from 'crypto';
+if (!globalThis.crypto) {
+    globalThis.crypto = crypto;
+}
+
+import dotenv from 'dotenv';
 import connectDB from './config/database.js';
 import app from './app.js';
 
@@ -6,25 +11,22 @@ dotenv.config({
     path: './.env'
 });
 
-const  startServer = async() => {
+const startServer = async () => {
     try {
         await connectDB();
 
-        app.on("error" , (error) => {
+        app.on("error", (error) => {
             console.error('Server error', error);
-            throw error;    
-        })
-       app.listen(process.env.PORT || 8000 , () => {
-            console.log(
-                'Server is running on port ' + (process.env.PORT || 8000)
-            )
-       });
+            throw error;
+        });
+
+        app.listen(process.env.PORT || 8000, () => {
+            console.log('Server is running on port ' + (process.env.PORT || 8000));
+        });
 
     } catch (error) {
-        console.log("MongoDB connection faild" , error);
-
+        console.log("MongoDB connection faild", error);
     }
-}
+};
 
-startServer()
-
+startServer();

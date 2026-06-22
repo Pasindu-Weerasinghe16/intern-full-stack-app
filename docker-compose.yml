@@ -1,0 +1,62 @@
+services: 
+  db:
+    image: mongo:latest
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME_FILE: /run/secrets/db_username
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/db_password
+      MONGO_INITDB_DATABASE: posts-app
+    secrets:
+      - db_username
+      - db_password
+    volumes:
+      - db-data:/data/db
+    networks:
+      - posts-app-net
+
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: DockerFile
+    container_name: backend 
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      DB_NAME: posts-app
+      DB_HOST: db   
+      DB_USERNAME_FILE: /run/secrets/db_username
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_username
+      - db_password
+    networks:
+      - posts-app-net
+
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: DockerFile
+    container_name: frontend 
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      VITE_API_URL: http://localhost:5000
+    networks:
+      - posts-app-net
+
+networks:
+  posts-app-net:
+    driver: bridge 
+
+volumes:
+  db-data:
+        
+secrets:
+  db_username:
+    file: ./secrets/db_username.txt
+  db_password:
+    file: ./secrets/db_password.txt

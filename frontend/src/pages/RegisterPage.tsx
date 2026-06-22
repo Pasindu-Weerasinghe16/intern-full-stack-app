@@ -1,6 +1,7 @@
-import { useState, FormEvent } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../api/userApi';
+import { type FormEvent } from 'react';
 
 export default function RegisterPage() {
   const [username, setUsername] = useState('');
